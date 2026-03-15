@@ -14,5 +14,8 @@ pandas>=2.0.0
 # Scheduling (optional local scheduler)
 schedule>=1.2.0
 
+# Testing
+pytest>=7.4.0
+
 # Type checking / dev
 # mypy>=1.8.0

@@ -71,16 +71,32 @@ real-estate-intelligence/
 
 ---
 
+## Prerequisites
+
+- Python 3.9 or newer (`python3 --version`)
+- macOS (Homebrew): `brew install python3`
+- Ubuntu/Debian: `sudo apt install python3 python3-pip python3-venv`
+
+---
+
 ## Setup
 
 ### 1. Clone and install dependencies
 
 ```bash
 git clone <repo-url>
-cd real-estate-intelligence
+cd superpowers/real-estate-intelligence   # git clones into a folder named superpowers/
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+pip3 install -r requirements.txt
+```
+
+Or use the convenience script (does the same thing):
+
+```bash
+cd superpowers/real-estate-intelligence
+bash setup.sh
+source .venv/bin/activate
 ```
 
 ### 2. (Optional) Install Playwright browsers
@@ -93,18 +109,27 @@ playwright install chromium
 
 ### 3. Run the pipeline
 
+> **Important:** All commands must be run from inside the `real-estate-intelligence/` directory
+> with the virtual environment active (`source .venv/bin/activate`).
+
 ```bash
 # Full weekly run (all 5 areas, 20 pages per area per scraper)
-python -m pipeline.weekly_pipeline
+python3 -m pipeline.weekly_pipeline
 
 # Quick test run (2 pages per area)
-python -m pipeline.weekly_pipeline --max-pages 2
+python3 -m pipeline.weekly_pipeline --max-pages 2
 
 # Single area
-python -m pipeline.weekly_pipeline --areas "Dubai Marina"
+python3 -m pipeline.weekly_pipeline --areas "Dubai Marina"
 
 # Dry run (validate config, no requests)
-python -m pipeline.weekly_pipeline --dry-run
+python3 -m pipeline.weekly_pipeline --dry-run
+```
+
+### 4. Run tests
+
+```bash
+python3 -m pytest tests/ -v
 ```
 
 ---
