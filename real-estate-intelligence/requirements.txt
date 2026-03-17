@@ -10,6 +10,8 @@ playwright>=1.42.0
 
 # Data processing
 pandas>=2.0.0
+streamlit>=1.32.0
+plotly>=5.20.0
 
 # Scheduling (optional local scheduler)
 schedule>=1.2.0
